@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SmartKidsGuard.Core.Service_Response_Model
+{
+    public class s
+    {
+        public string FileName { get; set; }
+        public string FilePath { get; set; }
+        public int SchoolId { get; set; }
+    }
+}

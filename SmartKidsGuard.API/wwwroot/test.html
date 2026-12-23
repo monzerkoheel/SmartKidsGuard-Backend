@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+</head>
+<body>
+
+<script>
+
+const token = "eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6Ijc5NzIwMTZkLTU1ZTctNDIyZC1iMWYwLTQ1MmZlNjI5MmM4YiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiIrMjAxMDI1MTQxMDk5IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbW9iaWxlcGhvbmUiOiIrMjAxMDI1MTQxMDk5IiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiUGFyZW50IiwiZXhwIjoxNzczMzEwODg5LCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MDA4IiwiYXVkIjoiTXlTZWN1cmVBcGlVc2VycyJ9.eliAAQEwF51mAYoaG8uPKdlcusTxeoLof-P7NGYedV5muUZKzCa3RmG-IsT7_111z7v9_FjzoUCUCCxpgZjbRg";
+
+const connection = new signalR.HubConnectionBuilder()
+    .withUrl("https://localhost:7008/hubs/location", {
+        accessTokenFactory: () => token
+    })
+    .build();
+
+connection.on("ReceiveLocation", data => {
+    console.log("Location received:", data);
+});
+
+connection.start().then(() => {
+    console.log("Connected");
+
+    connection.invoke("JoinChildGroup", 6);
+});
+
+</script>
+
+</body>
+</html>
